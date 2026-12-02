@@ -1,0 +1,48 @@
+{
+  "name": "jlpt-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node scripts/test.mjs tests/unit",
+    "test:db": "node scripts/test.mjs tests/db",
+    "setup:env": "node scripts/setup-env.mjs",
+    "db:up": "docker compose up -d --wait db",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --env-file-if-exists=.env db/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env db/seed/index.ts",
+    "db:studio": "drizzle-kit studio",
+    "auth:generate": "node scripts/auth-generate.mjs"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.29",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.85.0",
+    "next": "16.4.6",
+    "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "ts-fsrs": "^6.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "code": "original",
+    "name": "Nội dung tự soạn",
+    "license": "Giữ mọi quyền",
+    "attribution": "Nội dung do dự án tự soạn.",
+    "licenseVerified": true,
+    "notes": "Câu làm thử N5 do AI soạn, chưa được người dạy tiếng Nhật hiệu đính."
+  },
+  {
+    "code": "jmdict",
+    "name": "JMdict (EDRDG)",
+    "homepageUrl": "https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://www.edrdg.org/edrdg/licence.html",
+    "attribution": "Dữ liệu từ điển JMdict © Electronic Dictionary Research and Development Group, dùng theo giấy phép của EDRDG.",
+    "licenseVerified": true,
+    "refreshEveryDays": 30,
+    "notes": "Giấy phép yêu cầu có quy trình cập nhật định kỳ và ghi công trên màn hình hiển thị từ."
+  },
+  {
+    "code": "kanjidic2",
+    "name": "KANJIDIC2 (EDRDG)",
+    "homepageUrl": "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://www.edrdg.org/edrdg/licence.html",
+    "attribution": "Dữ liệu KANJIDIC2 © Electronic Dictionary Research and Development Group, dùng theo giấy phép của EDRDG.",
+    "licenseVerified": true,
+    "refreshEveryDays": 30
+  },
+  {
+    "code": "kanjivg",
+    "name": "KanjiVG",
+    "homepageUrl": "https://kanjivg.tagaini.net/",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Thứ tự nét từ KanjiVG © Ulrich Apel, CC BY-SA 3.0.",
+    "licenseVerified": true,
+    "refreshEveryDays": 180
+  },
+  {
+    "code": "tatoeba",
+    "name": "Tatoeba",
+    "homepageUrl": "https://tatoeba.org/en/downloads",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "attribution": "Câu ví dụ từ Tatoeba (tatoeba.org), CC BY 2.0 FR.",
+    "licenseVerified": true,
+    "refreshEveryDays": 90,
+    "notes": "Âm thanh có giấy phép riêng theo người đóng góp; để trống nghĩa là không được dùng lại."
+  },
+  {
+    "code": "jlpt-waller",
+    "name": "Danh sách cấp độ JLPT của Jonathan Waller",
+    "homepageUrl": "http://www.tanos.co.uk/jlpt/",
+    "license": "CC BY (cần xác minh)",
+    "attribution": "Phân cấp JLPT tham khảo JLPT Resources của Jonathan Waller.",
+    "licenseVerified": false,
+    "notes": "Danh sách không chính thức. Trang gốc không truy cập được khi khảo sát 12/2026."
+  },
+  {
+    "code": "hanviet-thieu-chuu",
+    "name": "Hán Việt tự điển (Thiều Chửu), qua catusf/tudien",
+    "homepageUrl": "https://github.com/catusf/tudien",
+    "license": "CC0 theo bên thứ ba (cần xác minh)",
+    "attribution": "Âm Hán Việt tham khảo Hán Việt tự điển của Thiều Chửu.",
+    "licenseVerified": false
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "sourceCode": "original",
+  "exam": {
+    "slug": "n5-try",
+    "level": "N5",
+    "kind": "trial",
+    "title": "Làm thử 5 câu N5"
+  },
+  "sections": [
+    {
+      "title": "Từ vựng và ngữ pháp",
+      "durationSeconds": null,
+      "questions": [
+        {
+          "key": "n5-try-1",
+          "level": "N5",
+          "type": "kanji_reading",
+          "instruction": {
+            "ja": "＿＿の ことばは どう よみますか。",
+            "vi": "Từ gạch chân đọc thế nào?"
+          },
+          "stem": "きょうは __天気__が いいですね。",
+          "choices": [
+            "てんき",
+            "でんき",
+            "てんぎ",
+            "でんぎ"
+          ],
+          "answer": 0,
+          "explanation": {
+            "translation": "Hôm nay thời tiết đẹp nhỉ.",
+            "analysis": "天気 đọc là てんき, nghĩa là thời tiết (âm Hán Việt: thiên khí). でんき là 電気, nghĩa là điện hoặc đèn điện, chỉ khác âm đầu.",
+            "tip": "Chú ý て và で: chỉ thêm hai chấm âm đục là thành từ khác."
+          }
+        },
+        {
+          "key": "n5-try-2",
+          "level": "N5",
+          "type": "orthography",
+          "instruction": {
+            "ja": "＿＿の ことばは どう かきますか。",
+            "vi": "Từ gạch chân viết bằng chữ Hán nào?"
+          },
+          "stem": "{毎朝|まいあさ}、{新聞|しんぶん}を __よみます__。",
+          "choices": [
+            "話みます",
+            "語みます",
+            "読みます",
+            "説みます"
+          ],
+          "answer": 2,
+          "explanation": {
+            "translation": "Mỗi sáng tôi đọc báo.",
+            "analysis": "よみます (đọc) viết là 読みます, chữ 読 âm Hán Việt là độc. 話 (thoại) dùng trong 話します: nói chuyện. 語 (ngữ) dùng trong 日本語. 説 (thuyết) dùng trong 説明: giải thích.",
+            "tip": "Bốn chữ cùng có bộ 言 (ngôn). Hãy phân biệt bằng phần bên phải."
+          }
+        },
+        {
+          "key": "n5-try-3",
+          "level": "N5",
+          "type": "context",
+          "instruction": {
+            "ja": "（　）に なにを いれますか。",
+            "vi": "Chọn từ điền vào chỗ trống."
+          },
+          "stem": "あついですから、まどを（　　）ください。",
+          "choices": [
+            "つけて",
+            "あけて",
+            "けして",
+            "さして"
+          ],
+          "answer": 1,
+          "explanation": {
+            "translation": "Trời nóng nên bạn mở cửa sổ giúp nhé.",
+            "analysis": "まどを あけます là mở cửa sổ. つけて (bật) và けして (tắt) dùng cho đèn, máy lạnh. さして dùng khi che ô: かさを さします.",
+            "tip": "Học theo cặp: あける ↔ しめる (mở, đóng), つける ↔ けす (bật, tắt)."
+          }
+        },
+        {
+          "key": "n5-try-4",
+          "level": "N5",
+          "type": "paraphrase",
+          "instruction": {
+            "ja": "＿＿の ぶんと だいたい おなじ いみの ぶんは どれですか。",
+            "vi": "Câu nào gần nghĩa nhất với câu gạch chân?"
+          },
+          "stem": "__この へやは くらいです。__",
+          "choices": [
+            "この へやは ひろくないです。",
+            "この へやは あたらしくないです。",
+            "この へやは しずかじゃ ないです。",
+            "この へやは あかるくないです。"
+          ],
+          "answer": 3,
+          "explanation": {
+            "translation": "Căn phòng này tối.",
+            "analysis": "くらい (tối) trái nghĩa với あかるい (sáng), nên くらい gần nghĩa với あかるくない (không sáng). ひろい là rộng, あたらしい là mới, しずか là yên tĩnh.",
+            "tip": "Dạng này hay đổi một tính từ thành phủ định của từ trái nghĩa."
+          }
+        },
+        {
+          "key": "n5-try-5",
+          "level": "N5",
+          "type": "grammar_form",
+          "instruction": {
+            "ja": "（　）に なにを いれますか。",
+            "vi": "Chọn trợ từ điền vào chỗ trống."
+          },
+          "stem": "わたしは バス（　　）{学校|がっこう}へ {行|い}きます。",
+          "choices": [
+            "で",
+            "を",
+            "に",
+            "が"
+          ],
+          "answer": 0,
+          "explanation": {
+            "translation": "Tôi đi đến trường bằng xe buýt.",
+            "analysis": "で chỉ phương tiện: バスで là bằng xe buýt. Điểm đến đã được đánh dấu bằng へ. Các trợ từ を, に, が không diễn tả phương tiện trong câu này.",
+            "tip": "Phương tiện đi với で, điểm đến đi với へ hoặc に."
+          }
+        }
+      ]
+    }
+  ]
+}

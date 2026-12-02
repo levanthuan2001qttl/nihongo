@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #3949ab;
+  --primary-hover: #303f9f;
+  --primary-light: #e8eaf6;
+  --background: #f7f7fb;
+  --surface: #ffffff;
+  --surface-sunken: #eeeff6;
+  --foreground: #1c1d2b;
+  --muted: #55586e;
+  --border: #e1e2ec;
+  --success: #0b7a55;
+  --success-light: #e3f5ee;
+  --danger: #b83232;
+  --danger-light: #fbe9e9;
+  --sidebar-width: 248px;
+  --bottom-nav-height: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-sunken: var(--surface-sunken);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-light);
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+}
+
+/* Từ mốc này hiện sidebar, dưới mốc này hiện thanh tab đáy. */
+@theme {
+  --breakpoint-shell: 53.75rem; /* 860px */
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    line-height: 1.65;
+  }
+
+  :lang(ja) {
+    font-family: var(--font-jp), "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-break: strict;
+    /* Ngắt dòng theo cụm từ. Trình duyệt chưa hỗ trợ sẽ bỏ qua. */
+    word-break: auto-phrase;
+  }
+
+  rt {
+    font-size: 0.55em;
+    color: var(--muted);
+    user-select: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 0 20px;
+    font-weight: 700;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--primary-light);
+  }
+
+  /* Chừa chỗ cho furigana và giữ nguyên bố cục khi tắt. */
+  .jp-reading {
+    font-size: 1.25rem;
+    line-height: 2.1;
+  }
+
+  [data-furigana="off"] rt {
+    visibility: hidden;
+  }
+}

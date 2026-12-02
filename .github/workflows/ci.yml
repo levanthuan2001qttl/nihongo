@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Huỷ lần chạy cũ khi có commit mới trên cùng nhánh.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Kiểm tra
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: jlpt
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: jlpt
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U jlpt -d jlpt"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://jlpt:ci-only-password@127.0.0.1:5432/jlpt
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Kiểm tra kiểu
+        run: npm run typecheck
+      - name: Kiểm thử đơn vị
+        run: npm run test
+      - name: Kiểm thử trên PostgreSQL thật
+        run: npm run test:db
+      - name: Lược đồ khớp migration
+        run: |
+          npm run db:generate
+          if [ -n "$(git status --porcelain db/migrations)" ]; then
+            echo "Lược đồ đã đổi nhưng chưa có migration. Chạy npm run db:generate và đưa tệp mới lên."
+            git status --porcelain db/migrations
+            exit 1
+          fi
+      - name: Build
+        run: npm run build
+
+  docker:
+    name: Dựng ảnh Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target web -t jlpt-web:ci .

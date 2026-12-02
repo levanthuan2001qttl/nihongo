@@ -1,0 +1,5 @@
+# Reverse proxy, tự cấp chứng chỉ HTTPS khi SITE_ADDRESS là tên miền thật.
+{$SITE_ADDRESS:localhost} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
