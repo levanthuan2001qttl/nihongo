@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
 import { googleConfigured } from "@/modules/identity/auth";
@@ -40,6 +41,8 @@ async function AccountContent({
 }: {
   searchParams: PageProps<"/tai-khoan">["searchParams"];
 }) {
+  // Đọc khi có yêu cầu, để lúc build không cần biến môi trường.
+  await connection();
   const [{ loi }, viewer] = await Promise.all([searchParams, getViewer()]);
   const google = googleConfigured();
 

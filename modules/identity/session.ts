@@ -27,7 +27,10 @@ export interface Viewer {
  * được ở nơi đã nằm trong <Suspense> hoặc trong Server Action.
  */
 export const getViewer = cache(async (): Promise<Viewer | null> => {
-  const session = await getAuth().api.getSession({ headers: await headers() });
+  // Đọc headers() TRƯỚC khi đụng tới cơ sở dữ liệu: lúc build, bước này dừng
+  // việc dựng trang lại, nên build không cần biến môi trường.
+  const requestHeaders = await headers();
+  const session = await getAuth().api.getSession({ headers: requestHeaders });
   if (!session) return null;
   const { user } = session;
   const isGuest = Boolean(user.isAnonymous);
