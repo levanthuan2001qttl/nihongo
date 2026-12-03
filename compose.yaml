@@ -42,6 +42,11 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: *database-url
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?chay npm run setup:env}
+      # Địa chỉ người dùng gõ vào trình duyệt. Đăng nhập kiểm tra đúng địa chỉ này.
+      BETTER_AUTH_URL: ${WEB_ORIGIN:-http://localhost:${WEB_PORT:-3100}}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     ports:
       - "127.0.0.1:${WEB_PORT:-3100}:3000"
     depends_on:

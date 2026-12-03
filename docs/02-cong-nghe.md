@@ -10,7 +10,7 @@
 | Giao diện | React, Tailwind CSS, Lucide | 19.3, 4.3 | |
 | Cơ sở dữ liệu | PostgreSQL | 18 | Lưu trữ |
 | Truy cập dữ liệu | Drizzle ORM, drizzle-kit, `pg` | 0.45, 0.31, 8 | Lược đồ, migration, truy vấn |
-| Đăng nhập | Better Auth (khách, vai trò) | 1.7 | Đã cấu hình, chưa gắn giao diện |
+| Đăng nhập | Better Auth (khách, vai trò) | 1.7 | Đã có: khách, Google, hồ sơ học |
 | Kiểm tra dữ liệu | Zod | 4 | Biến môi trường, nội dung |
 | Ôn tập | ts-fsrs | 6 | Đã cài, dùng khi làm flashcard |
 | Kiểm thử | Vitest | 5 | Đơn vị và cơ sở dữ liệu |

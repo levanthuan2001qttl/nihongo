@@ -19,7 +19,7 @@ Giúp người Việt tự học và luyện thi JLPT N5 đến N1: học kiến
 |---|---|---|
 | Làm thử | 5 câu N5, furigana, lời giải | Đã có |
 | Khung giao diện | Sidebar, tab đáy | Đã có |
-| Tài khoản | Google, khách, vai trò | Có lược đồ và cấu hình |
+| Tài khoản | Google, khách, vai trò | Khách và hồ sơ học chạy được; Google chờ khóa (xem tài liệu 08); vai trò mới có cấu hình |
 | Từ điển | Từ vựng, kanji, ngữ pháp, ví dụ | Có lược đồ |
 | Bài học | Bài theo chủ đề, tiến độ | Có lược đồ |
 | Luyện tập và thi | Ngân hàng câu hỏi, đề, bài làm, sổ câu sai | Có lược đồ; mới dùng cho bài làm thử |

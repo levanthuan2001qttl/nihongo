@@ -39,7 +39,26 @@ docker compose --profile app stop                       # dừng, giữ dữ li�
 | `DATABASE_URL` | Công cụ chạy ngoài Docker |
 | `DB_PORT`, `WEB_PORT` | Cổng trên máy chủ |
 | `SITE_ADDRESS` | Tên miền cho Caddy |
-| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_*` | Đăng nhập (chưa gắn giao diện; khi gắn phải truyền vào dịch vụ `web`) |
+| `BETTER_AUTH_SECRET` | Ký phiên đăng nhập, từ 32 ký tự. Đổi thì mọi người bị đăng xuất |
+| `BETTER_AUTH_URL` | Địa chỉ khi chạy `npm run dev` (`http://localhost:3000`) |
+| `WEB_ORIGIN` | Địa chỉ khi chạy Docker; mặc định `http://localhost:<WEB_PORT>`, trên máy chủ thật là `https://<tên miền>` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Đăng nhập Google. Để trống thì nút đăng nhập Google tự ẩn |
+
+Đăng nhập kiểm tra nguồn gốc của yêu cầu: truy cập bằng địa chỉ khác `BETTER_AUTH_URL` / `WEB_ORIGIN` (ví dụ `127.0.0.1` thay vì `localhost`) sẽ bị từ chối.
+
+## Bật đăng nhập Google
+1. Vào [Google Cloud Console](https://console.cloud.google.com/apis/credentials), tạo **OAuth client ID** loại *Web application* (lần đầu phải cấu hình màn hình đồng ý OAuth).
+2. Thêm **Authorized redirect URI**: `<địa chỉ trang>/api/auth/callback/google`, ví dụ `http://localhost:3000/api/auth/callback/google` khi phát triển, `https://<tên miền>/api/auth/callback/google` trên máy chủ. Mỗi địa chỉ một dòng.
+3. Điền `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` vào `.env`, khởi động lại (`docker compose --profile app up -d --build --wait web` nếu chạy Docker).
+4. Mở `/tai-khoan`, nút **Đăng nhập bằng Google** xuất hiện.
+
+Chỉ xin quyền cơ bản (tên, email, ảnh). Màn hình đồng ý ở chế độ *Testing* chỉ cho các email đã thêm vào danh sách người thử.
+
+## Tài khoản khách và đăng nhập
+- Khách là một tài khoản thật trong cơ sở dữ liệu (`user.is_anonymous`), tạo khi người dùng bấm **Tiếp tục với tư cách khách**. Mỗi IP tạo tối đa 10 khách mỗi giờ (chỉ áp dụng khi chạy `production`).
+- Khách đăng nhập Google thì dữ liệu học được chuyển sang tài khoản và tài khoản khách bị xóa, trong một giao dịch (`modules/learner/merge.ts`). Gộp lỗi thì không mất gì và việc đăng nhập vẫn thành công: tìm dòng log `Không gộp được dữ liệu của tài khoản khách`, dữ liệu khách còn nguyên trong bảng.
+- Khi hai bên cùng có dữ liệu cho một đối tượng: ngày học và lượt dùng AI được **cộng dồn**, còn lại **giữ bản của tài khoản đăng nhập**.
+- Thêm bảng dữ liệu học mới (có khóa ngoại tới `user`) thì phải khai báo trong `modules/learner/merge.ts`; kiểm thử trên PostgreSQL sẽ đỏ nếu quên.
 
 ## Đưa lên máy chủ
 1. Cài Docker, lấy mã nguồn.
@@ -100,6 +119,6 @@ Trang "Hôm nay" vẫn mở; trang làm bài hiện thông báo và nút thử l
 - [ ] Nội dung tiếng Nhật đã được người dạy duyệt
 - [ ] Quy tắc thi đã đối chiếu jlpt.jp
 - [ ] Sao lưu tự động ra ngoài máy chủ
-- [ ] Giới hạn tần suất đăng nhập
+- [ ] Giới hạn tần suất đăng nhập. Mới xong một phần: tạo tài khoản khách bị chặn từ lần thứ 11 trong giờ (đã thử trên bản `production`). Còn lại: đăng nhập Google dùng mặc định của thư viện, và **chưa kiểm tra sau Caddy** (cần xác nhận `X-Forwarded-For` mang IP người dùng, không phải IP của Caddy, nếu không mọi người dùng chung một bộ đếm)
 - [ ] Trần chi tiêu AI
 - [ ] Cách xóa tài khoản và dữ liệu

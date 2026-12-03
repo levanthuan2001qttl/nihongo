@@ -14,7 +14,8 @@ modules/              Nghiệp vụ, chia theo lĩnh vực
     quiz.ts             Logic thuần
     queries.ts          Truy vấn (nhận db làm tham số)
     data.ts             Truy cập từ máy chủ, có bộ nhớ đệm
-  identity/           Đăng nhập, vai trò
+  identity/           Đăng nhập, vai trò, đọc phiên (session.ts)
+  learner/            Hồ sơ học, gộp dữ liệu khách vào tài khoản (merge.ts)
 shared/               Dùng chung, không biết nghiệp vụ
   jlpt/               Cấp độ, dạng câu, quy tắc điểm
   japanese/           Furigana
@@ -78,7 +79,7 @@ Server Action gọi được trực tiếp từ bên ngoài, nên không dựa v
 | Route | Việc | Trạng thái |
 |---|---|---|
 | `GET /api/health` | 200 khi truy vấn được cơ sở dữ liệu, 503 khi không | Đã có |
-| `/api/auth/[...all]` | Better Auth | Thiết kế |
+| `/api/auth/[...all]` | Better Auth | Đã có |
 | `POST /api/ai/chat` | Trả lời dạng luồng | Thiết kế |
 | `GET /media/[key]` | Phục vụ audio, ảnh | Thiết kế |
 
